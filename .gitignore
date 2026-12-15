@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.tar.gz
+*.Rcheck
+inst/stan/*.exe
+inst/stan/*.hpp
+inst/stan/*.o
+inst/stan/*.d
+/data-raw/

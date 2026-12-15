@@ -1,0 +1,28 @@
+Package: bpecsh
+Title: Bayesian Piecewise-Exponential Cause-Specific Hazards Models
+Version: 0.1.0
+Authors@R: c(
+    person("Hao", "Chen", role = c("aut", "cre"), email = "haocstats@gmail.com"),
+    person("Clara", "Grazian", role = "aut")
+  )
+Author: Hao Chen [aut, cre], Clara Grazian [aut]
+Maintainer: Hao Chen <haocstats@gmail.com>
+Description: Fit Bayesian non-hierarchical and hierarchical
+    piecewise-exponential cause-specific hazards models for competing-risks
+    prediction. The package focuses on model fitting, posterior summaries,
+    partial-pooling summaries, prediction of hazards, cumulative hazards,
+    survival probabilities, cumulative incidence functions, and posterior
+    predictive validation.
+License: MIT + file LICENSE
+URL: https://github.com/haohaostats/bpecsh
+BugReports: https://github.com/haohaostats/bpecsh/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.2)
+Suggests:
+    cmdstanr,
+    loo,
+    posterior,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+LazyData: true

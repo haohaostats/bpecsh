@@ -1,0 +1,17 @@
+citHeader("To cite bpecsh in publications, please use:")
+
+citEntry(
+  entry = "Manual",
+  title = "bpecsh: Bayesian Piecewise-Exponential Cause-Specific Hazards Models",
+  author = personList(
+    person("Hao", "Chen"),
+    person("Clara", "Grazian")
+  ),
+  year = "2026",
+  note = "R package version 0.1.0",
+  textVersion = paste(
+    "Chen H and Grazian C (2026).",
+    "bpecsh: Bayesian Piecewise-Exponential Cause-Specific Hazards Models.",
+    "R package version 0.1.0."
+  )
+)

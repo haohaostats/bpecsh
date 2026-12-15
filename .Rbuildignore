@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.git$
+^\.gitignore$
+^\.github$
+^README\.Rmd$
+^cran-comments\.md$
+^pkgdown$
+^docs$
+^data-raw$
+^inst/stan/.*\.exe$
