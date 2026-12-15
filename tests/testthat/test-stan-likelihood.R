@@ -8,10 +8,19 @@ test_that("Stan likelihood and gradients agree with scalar event and exposure su
     exe <- file.path(bin, paste0(model, "_csh_piecewise",
                                 if (.Platform$OS.type == "windows") ".exe" else ""))
     eval_stan <- function(dat, u) {
+      if (.Platform$OS.type == "windows" && !nzchar(Sys.which("tbb.dll"))) {
+        root <- tryCatch(cmdstanr::cmdstan_path(), error = function(e) "")
+        tbb <- file.path(root, "stan", "lib", "stan_math", "lib", "tbb")
+        if (nzchar(root) && file.exists(file.path(tbb, "tbb.dll"))) {
+          old_path <- Sys.getenv("PATH")
+          on.exit(Sys.setenv(PATH = old_path), add = TRUE)
+          Sys.setenv(PATH = paste(tbb, old_path, sep = .Platform$path.sep))
+        }
+      }
       data_file <- tempfile(fileext = ".json")
       param_file <- tempfile(fileext = ".json")
       out <- tempfile(fileext = ".csv")
-      on.exit(unlink(c(data_file, param_file, out)))
+      on.exit(unlink(c(data_file, param_file, out)), add = TRUE)
       cmdstanr::write_stan_json(dat, data_file)
       cmdstanr::write_stan_json(list(params_r = u), param_file)
       arg <- function(key, value) shQuote(paste0(key, "=", value))
